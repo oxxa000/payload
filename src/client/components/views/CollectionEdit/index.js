@@ -11,11 +11,11 @@ class CollectionEdit extends Component {
       <article className="collection-edit">
         <SetStepNav nav={ [
           {
-            url: '/collections/pages',
-            label: 'Pages'
+            url: `/collections/${this.props.collection}`,
+            label: this.props.collection
           },
           {
-            url: `/collections/pages/${this.props.id}`,
+            url: `/collections/${this.props.collection}/${this.props.id}`,
             label: this.props.id
           }
         ] } />
