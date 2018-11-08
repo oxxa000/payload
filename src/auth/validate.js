@@ -7,10 +7,5 @@ module.exports = {
       email: Joi.string().email().required(),
       password: Joi.string().required(),
     },
-  }),
-  register: validate({
-    body: {
-      email: Joi.string().email().required(),
-    },
   })
 };
