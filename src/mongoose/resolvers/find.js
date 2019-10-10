@@ -3,9 +3,9 @@ const find = query => {
   return new Promise((resolve, reject) => {
     query.Model.find({}, (err, docs) => {
 
-      // if (err || !doc) {
-      //   return reject({ message: 'not found' })
-      // }
+      if (err || !docs) {
+        return reject({ message: 'not found' })
+      }
 
       let result = docs;
 
