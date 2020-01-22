@@ -80,7 +80,6 @@ Select.defaultProps = {
   errorMessage: defaultError,
   validate: defaultValidate,
   valueOverride: null,
-  name: 'select',
   defaultValue: null,
   hasMany: false,
   width: 100,
@@ -94,7 +93,7 @@ Select.propTypes = {
   label: PropTypes.string.isRequired,
   defaultValue: PropTypes.string,
   validate: PropTypes.func,
-  name: PropTypes.string,
+  name: PropTypes.string.isRequired,
   width: PropTypes.number,
   options: PropTypes.oneOfType([
     PropTypes.arrayOf(
