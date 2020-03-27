@@ -101,7 +101,6 @@ RepeaterRow.propTypes = {
   rowIndex: PropTypes.number.isRequired,
   parentName: PropTypes.string.isRequired,
   fields: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
-  fieldState: PropTypes.shape({}).isRequired,
   rowCount: PropTypes.number,
   defaultValue: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.shape({})]),
   dispatchCollapsibleStates: PropTypes.func.isRequired,
