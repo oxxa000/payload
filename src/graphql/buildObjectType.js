@@ -10,18 +10,8 @@ const {
 } = require('graphql');
 
 const formatName = require('./formatName');
-
-const getTypeWithNullable = (field, type) => {
-  if (field.required && !field.localized) {
-    return new GraphQLNonNull(type);
-  }
-
-  return type;
-};
-
-const combineParentName = (parent, name) => {
-  return formatName(`${parent ? `${parent}_` : ''}${name}`);
-};
+const combineParentName = require('./combineParentName');
+const getTypeWithNullable = require('./combineParentName');
 
 const buildObjectType = (config, { name, fields, parent }) => {
   const getLocalizedType = (field, type) => {
