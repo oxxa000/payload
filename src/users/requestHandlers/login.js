@@ -6,7 +6,7 @@ const loginHandler = (User, config) => async (req, res) => {
   try {
     const token = await login({
       Model: User,
-      config: config.user,
+      config,
       data: req.body,
       api: 'REST',
     });
