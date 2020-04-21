@@ -22,17 +22,18 @@ const Login = () => {
   const { user, setToken } = useUser();
 
   const handleAjaxResponse = (res) => {
-    res.json().then((data) => {
-      if (data.token) {
-        setToken(data.token);
-        history.push(`${admin}`);
-      } else {
-        addStatus({
-          type: 'error',
-          message: 'The username or password you have entered is invalid.',
-        });
-      }
-    });
+    res.json()
+      .then((data) => {
+        if (data.token) {
+          setToken(data.token);
+          history.push(`${admin}`);
+        } else {
+          addStatus({
+            type: 'error',
+            message: 'The username or password you have entered is invalid.',
+          });
+        }
+      });
   };
 
   if (user) {
@@ -69,6 +70,14 @@ const Login = () => {
       width="narrow"
     >
       <div className={`${baseClass}__wrap`}>
+        <p>
+          <a
+            className=""
+            href={`${admin}/forgot`}
+          >
+            Forgot password?
+          </a>
+        </p>
         <StatusList />
         <Form
           handleAjaxResponse={handleAjaxResponse}
