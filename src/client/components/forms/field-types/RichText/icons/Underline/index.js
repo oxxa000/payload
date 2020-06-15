@@ -3,17 +3,20 @@ import React from 'react';
 const UnderlineIcon = () => {
   return (
     <svg
-      className="graphic underline"
-      width="16"
-      height="21"
-      viewBox="0 0 16 21"
-      fill="none"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
+      className="graphic underline-icon"
     >
       <path
+        fill="none"
+        d="M0 0h24v24H0z"
+      />
+      <path
         className="fill"
-        d="M0 0.272766V8.90228C0 13.2722 3.54049 16.8127 7.91042 16.8127C12.2803 16.8127 15.8208 13.2722 15.8208 8.90228V0.272766H14.3826V8.90228C14.3826 12.5003 11.5084 15.3745 7.91042 15.3745C4.3124 15.3745 1.43826 12.5003 1.43826 8.90228V0.272766H0ZM0 18.9701V20.4083H15.8208V18.9701H0Z"
-        fill="black"
+        d="M12 17c3.31 0 6-2.69 6-6V3h-2.5v8c0 1.93-1.57 3.5-3.5 3.5S8.5 12.93 8.5 11V3H6v8c0 3.31 2.69 6 6 6zm-7 2v2h14v-2H5z"
       />
     </svg>
   );
