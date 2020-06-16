@@ -13,6 +13,7 @@ const LocalizedRepeaters = {
       label: 'Repeater',
       name: 'repeater',
       localized: true,
+      required: true,
       minRows: 2,
       maxRows: 4,
       fields: [
