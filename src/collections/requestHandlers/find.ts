@@ -1,7 +1,8 @@
 import { Response, NextFunction } from 'express';
 import httpStatus from 'http-status';
 import { PayloadRequest } from '../../express/types';
-import { PaginatedDocs, TypeWithID } from '../config/types';
+import { TypeWithID } from '../config/types';
+import { PaginatedDocs } from '../../mongoose/types';
 
 export default async function find<T extends TypeWithID = any>(req: PayloadRequest, res: Response, next: NextFunction): Promise<Response<PaginatedDocs<T>> | void> {
   try {

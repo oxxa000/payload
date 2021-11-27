@@ -2,9 +2,11 @@ import { Where } from '../../types';
 import { PayloadRequest } from '../../express/types';
 import executeAccess from '../../auth/executeAccess';
 import sanitizeInternalFields from '../../utilities/sanitizeInternalFields';
-import { Collection, TypeWithID, PaginatedDocs } from '../config/types';
+import { Collection, TypeWithID } from '../config/types';
+import { PaginatedDocs } from '../../mongoose/types';
 import { hasWhereAccessResult } from '../../auth/types';
 import flattenWhereConstraints from '../../utilities/flattenWhereConstraints';
+import { buildSortParam } from '../../mongoose/buildSortParam';
 
 export type Arguments = {
   collection: Collection
@@ -98,28 +100,10 @@ async function find<T extends TypeWithID = any>(incomingArgs: Arguments): Promis
   // Find
   // /////////////////////////////////////
 
-  let sortParam: Record<string, string>;
-
-  if (!args.sort) {
-    if (collectionConfig.timestamps) {
-      sortParam = { createdAt: 'desc' };
-    } else {
-      sortParam = { _id: 'desc' };
-    }
-  } else if (args.sort.indexOf('-') === 0) {
-    sortParam = {
-      [args.sort.substring(1)]: 'desc',
-    };
-  } else {
-    sortParam = {
-      [args.sort]: 'asc',
-    };
-  }
-
   const optionsToExecute = {
     page: page || 1,
     limit: limit || 10,
-    sort: sortParam,
+    sort: buildSortParam(args.sort, collectionConfig.timestamps),
     lean: true,
     leanWithId: true,
     useEstimatedCount,
@@ -166,7 +150,6 @@ async function find<T extends TypeWithID = any>(incomingArgs: Arguments): Promis
         flattenLocales: true,
         showHiddenFields,
       },
-      find,
     ))),
   };
 
