@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ChangeEvent } from 'react';
 import Label from '../../Label';
 import Error from '../../Error';
 import FieldDescription from '../../FieldDescription';
@@ -16,7 +16,7 @@ export type TextInputProps = Omit<TextField, 'type'> & {
   required?: boolean
   value?: string
   description?: Description
-  onChange?: (e) => void
+  onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   placeholder?: string
   style?: React.CSSProperties
   width?: string
@@ -64,9 +64,7 @@ const TextInput: React.FC<TextInputProps> = (props) => {
       />
       <input
         value={value}
-        onChange={(e) => {
-          onChange(e.target.value);
-        }}
+        onChange={onChange}
         disabled={readOnly}
         placeholder={placeholder}
         type="text"
