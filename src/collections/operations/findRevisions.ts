@@ -8,6 +8,7 @@ import flattenWhereConstraints from '../../utilities/flattenWhereConstraints';
 import { buildSortParam } from '../../mongoose/buildSortParam';
 import { PaginatedDocs } from '../../mongoose/types';
 import { TypeWithRevision } from '../../revisions/types';
+import { Payload } from '../../index';
 
 export type Arguments = {
   collection: Collection
@@ -21,7 +22,7 @@ export type Arguments = {
   showHiddenFields?: boolean
 }
 
-async function findRevisions<T extends TypeWithRevision<T> = any>(args: Arguments): Promise<PaginatedDocs<T>> {
+async function findRevisions<T extends TypeWithRevision<T> = any>(this: Payload, args: Arguments): Promise<PaginatedDocs<T>> {
   const {
     where,
     page,
