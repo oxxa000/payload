@@ -73,7 +73,7 @@ export const ensurePublishedCollectionVersion = async ({
           Model: VersionModel,
           entityLabel: config.labels.plural,
           entityType: 'collection',
-          maxPerDoc: config.versions.maxPerDoc,
+          max: config.versions.maxPerDoc,
         });
       }
     }
